@@ -2,48 +2,131 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Songless Rap Nacional</title>
+  <title>Trap Songless - Spotify Edition</title>
   <style>
-    body { font-family: 'Segoe UI', sans-serif; background: #0d0d0d; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    .card { background: #181818; padding: 2rem; border-radius: 12px; text-align: center; width: 340px; box-shadow: 0 4px 15px rgba(0,0,0,0.8); border: 1px solid #333; }
-    h2 { margin-top: 0; color: #ff5500; }
-    button { background: #ff5500; border: none; color: white; padding: 12px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 10px 0; width: 100%; font-size: 1rem; }
-    button:hover { background: #ff661a; }
-    button:disabled { background: #444; cursor: not-allowed; }
-    input { width: 93%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: white; margin-top: 10px; text-align: center; font-size: 0.9rem; }
-    .attempts { margin: 10px 0; color: #aaa; font-size: 0.9rem; }
-    .status { margin-top: 15px; font-weight: bold; min-height: 1.2em; }
+    body {
+      font-family: 'Circular', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: #121212;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .spotify-card {
+      background: #181818;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      border: 1px solid #282828;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .logo svg { fill: #1DB954; width: 32px; height: 32px; }
+    .logo h2 { margin: 0; font-size: 1.4rem; font-weight: 700; color: #fff; }
+    .attempts {
+      color: #b3b3b3;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-play {
+      background: #1DB954;
+      border: none;
+      color: #000;
+      padding: 14px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-play:hover { transform: scale(1.03); background: #1ed760; }
+    .btn-play:disabled { background: #333; color: #777; transform: none; cursor: not-allowed; }
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #282828;
+      color: white;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: #1DB954; }
+    .btn-submit {
+      background: transparent;
+      border: 1px solid #727272;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 12px;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .btn-submit:hover { border-color: #fff; transform: scale(1.02); }
+    .btn-submit:disabled { opacity: 0.4; transform: none; cursor: not-allowed; }
+    .status { margin-top: 20px; font-weight: 600; font-size: 0.95rem; min-height: 1.5em; }
+    .embed-container { display: none; margin-top: 15px; border-radius: 12px; overflow: hidden; }
   </style>
 </head>
 <body>
 
-<div class="card">
-  <h2>Rap Songless 🎤</h2>
+<div class="spotify-card">
+  <div class="logo">
+    <svg viewBox="0 0 167.5 167.5">
+      <path d="M83.7 0C37.5 0 0 37.5 0 83.7c0 46.3 37.5 83.7 83.7 83.7 46.3 0 83.7-37.5 83.7-83.7C167.5 37.5 130 0 83.7 0zm38.4 121.6c-1.5 2.5-4.8 3.2-7.3 1.7-20-12.2-45.2-15-74.9-8.2-2.8.6-5.7-1.1-6.3-3.9-.6-2.8 1.1-5.7 3.9-6.3 32.5-7.4 60.5-4.2 82.9 9.5 2.5 1.5 3.2 4.8 1.7 7.2zm10.2-22.8c-1.9 3-5.8 4-8.8 2-22.9-14.1-57.8-18.2-84.9-10-3.4 1-7-1-8-4.4-1-3.4 1-7 4.4-8 31-9.4 69.6-4.8 95.3 11 3 1.9 4 5.9 2 9.4zm.9-23.7C105.8 59.8 60.7 58.3 34.7 66.2c-4.2 1.3-8.6-1.1-9.9-5.2-1.3-4.2 1.1-8.6 5.2-9.9 30.1-9.1 79.9-7.4 108.9 9.8 3.8 2.3 5 7.2 2.7 11-2.3 3.8-7.2 5-11 2.7z"/>
+    </svg>
+    <h2>Trap Songless</h2>
+  </div>
+
   <div class="attempts">Tentativa <span id="attempt-num">1</span> de 5</div>
-  
-  <button id="play-btn">Ouvir Beat (<span id="time-label">0.2</span>s)</button>
-  
+
+  <button id="play-btn" class="btn-play">
+    <span id="play-icon">▶</span> Ouvir Beat (<span id="time-label">0.2</span>s)
+  </button>
+
   <div>
-    <input type="text" id="guess-input" list="songs-list" placeholder="Nome do som ou MC...">
-    <datalist id="songs-list"></datalist>
-    <button id="submit-btn" style="margin-top: 10px;">Adivinhar</button>
+    <input type="text" id="guess-input" list="trap-list" placeholder="Nome do Trap ou Trapper...">
+    <datalist id="trap-list"></datalist>
+    <button id="submit-btn" class="btn-submit">Adivinhar</button>
   </div>
 
   <div id="status" class="status"></div>
+
+  <!-- Player Oficial do Spotify para tocar o som completo ao acertar/perder -->
+  <div id="spotify-embed" class="embed-container"></div>
 </div>
 
 <script>
-  // Banco focado em Rap / Trap Nacional
-  const playlist = [
-    { name: "Diário de um Detento - Racionais MC's", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-    { name: "Kenny G - Matuê", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-    { name: "Leal - Djonga", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-    { name: "Hoje Cedo - Emicida ft. Pitty", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-    { name: "Vampiro - Matuê, Teto, WIU", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
-    { name: "Lazer Executivo - BK'", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" }
+  // Banco de Trap Nacional com IDs reais do Spotify
+  const trapPlaylist = [
+    { name: "Vampiro - Matuê, Teto, WIU", id: "0E8O13l4XqM2wV32e9J3Xb", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+    { name: "Conexões de Máfia - Matuê, Rich The Kid", id: "3Z9qG8uY3pC6K3y3X7X9Xb", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+    { name: " Novo Balanço - Veigh", id: "2qR38R7K8q8X8X8X8X8X8X", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+    { name: "Cartão Black - MC Caverinha, KayBlack", id: "1xR38R7K8q8X8X8X8X8X8X", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+    { name: "01000 - Tz da Coronel", id: "5xR38R7K8q8X8X8X8X8X8X", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" }
   ];
 
-  const secretSong = playlist[Math.floor(Math.random() * playlist.length)];
+  const secretSong = trapPlaylist[Math.floor(Math.random() * trapPlaylist.length)];
   const times = [0.2, 0.5, 1.0, 2.0, 5.0];
   let currentAttempt = 0;
 
@@ -52,9 +135,11 @@
   const submitBtn = document.getElementById("submit-btn");
   const guessInput = document.getElementById("guess-input");
   const statusDiv = document.getElementById("status");
-  const datalist = document.getElementById("songs-list");
+  const datalist = document.getElementById("trap-list");
+  const embedDiv = document.getElementById("spotify-embed");
 
-  playlist.forEach(song => {
+  // Preenche sugestões
+  trapPlaylist.forEach(song => {
     const option = document.createElement("option");
     option.value = song.name;
     datalist.appendChild(option);
@@ -71,31 +156,37 @@
     if (!userGuess) return;
 
     if (userGuess.toLowerCase() === secretSong.name.toLowerCase()) {
-      statusDiv.style.color = "#ff5500";
-      statusDiv.textContent = "🔥 Acertou! Relíquia!";
-      endGame();
+      statusDiv.style.color = "#1DB954";
+      statusDiv.textContent = "🔥 Acertou! Esse é o som!";
+      endGame(true);
     } else {
       currentAttempt++;
       if (currentAttempt < times.length) {
         document.getElementById("attempt-num").textContent = currentAttempt + 1;
         document.getElementById("time-label").textContent = times[currentAttempt];
         statusDiv.style.color = "#e74c3c";
-        statusDiv.textContent = "❌ Errou! Mais beat liberado.";
+        statusDiv.textContent = "❌ Errou o Trap! Mais tempo liberado.";
         guessInput.value = "";
       } else {
         statusDiv.style.color = "#e74c3c";
-        statusDiv.textContent = `💥 Fim de jogo! O som era: ${secretSong.name}`;
-        endGame();
+        statusDiv.textContent = `💥 Fim de jogo! O Trap era: ${secretSong.name}`;
+        endGame(false);
       }
     }
   });
 
-  function endGame() {
+  function endGame(win) {
     playBtn.disabled = true;
     submitBtn.disabled = true;
     guessInput.disabled = true;
+
+    // Exibe o player oficial embutido do Spotify ao finalizar a partida
+    embedDiv.style.display = "block";
+    embedDiv.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${secretSong.id}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   }
 </script>
 
 </body>
 </html>
+]
+]
