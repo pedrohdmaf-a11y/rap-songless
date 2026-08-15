@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Songless Rap Nacional</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #0d0d0d; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .card { background: #181818; padding: 2rem; border-radius: 12px; text-align: center; width: 340px; box-shadow: 0 4px 15px rgba(0,0,0,0.8); border: 1px solid #333; }
+    h2 { margin-top: 0; color: #ff5500; }
+    button { background: #ff5500; border: none; color: white; padding: 12px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; margin: 10px 0; width: 100%; font-size: 1rem; }
+    button:hover { background: #ff661a; }
+    button:disabled { background: #444; cursor: not-allowed; }
+    input { width: 93%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: white; margin-top: 10px; text-align: center; font-size: 0.9rem; }
+    .attempts { margin: 10px 0; color: #aaa; font-size: 0.9rem; }
+    .status { margin-top: 15px; font-weight: bold; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Rap Songless 🎤</h2>
+  <div class="attempts">Tentativa <span id="attempt-num">1</span> de 5</div>
+  
+  <button id="play-btn">Ouvir Beat (<span id="time-label">0.2</span>s)</button>
+  
+  <div>
+    <input type="text" id="guess-input" list="songs-list" placeholder="Nome do som ou MC...">
+    <datalist id="songs-list"></datalist>
+    <button id="submit-btn" style="margin-top: 10px;">Adivinhar</button>
+  </div>
+
+  <div id="status" class="status"></div>
+</div>
+
+<script>
+  // Banco focado em Rap / Trap Nacional
+  const playlist = [
+    { name: "Diário de um Detento - Racionais MC's", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+    { name: "Kenny G - Matuê", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+    { name: "Leal - Djonga", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+    { name: "Hoje Cedo - Emicida ft. Pitty", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+    { name: "Vampiro - Matuê, Teto, WIU", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
+    { name: "Lazer Executivo - BK'", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" }
+  ];
+
+  const secretSong = playlist[Math.floor(Math.random() * playlist.length)];
+  const times = [0.2, 0.5, 1.0, 2.0, 5.0];
+  let currentAttempt = 0;
+
+  const audio = new Audio(secretSong.audio);
+  const playBtn = document.getElementById("play-btn");
+  const submitBtn = document.getElementById("submit-btn");
+  const guessInput = document.getElementById("guess-input");
+  const statusDiv = document.getElementById("status");
+  const datalist = document.getElementById("songs-list");
+
+  playlist.forEach(song => {
+    const option = document.createElement("option");
+    option.value = song.name;
+    datalist.appendChild(option);
+  });
+
+  playBtn.addEventListener("click", () => {
+    audio.currentTime = 0;
+    audio.play();
+    setTimeout(() => { audio.pause(); }, times[currentAttempt] * 1000);
+  });
+
+  submitBtn.addEventListener("click", () => {
+    const userGuess = guessInput.value.trim();
+    if (!userGuess) return;
+
+    if (userGuess.toLowerCase() === secretSong.name.toLowerCase()) {
+      statusDiv.style.color = "#ff5500";
+      statusDiv.textContent = "🔥 Acertou! Relíquia!";
+      endGame();
+    } else {
+      currentAttempt++;
+      if (currentAttempt < times.length) {
+        document.getElementById("attempt-num").textContent = currentAttempt + 1;
+        document.getElementById("time-label").textContent = times[currentAttempt];
+        statusDiv.style.color = "#e74c3c";
+        statusDiv.textContent = "❌ Errou! Mais beat liberado.";
+        guessInput.value = "";
+      } else {
+        statusDiv.style.color = "#e74c3c";
+        statusDiv.textContent = `💥 Fim de jogo! O som era: ${secretSong.name}`;
+        endGame();
+      }
+    }
+  });
+
+  function endGame() {
+    playBtn.disabled = true;
+    submitBtn.disabled = true;
+    guessInput.disabled = true;
+  }
+</script>
+
+</body>
+</html>
